@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | Element Explorer{% endblock %}
+{% block content %}
+<a href="{{ url_for('home') }}">&larr; All elements</a>
+<h1>{{ heading }}</h1><p>Enter chemical properties and optional study notes.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="panel editor" method="post">
+    <div class="fields">
+        <label>Atomic number<input name="atomic_number" type="number" min="1" max="118" required value="{{ element.get('atomic_number', '') }}"></label>
+        <label>Symbol<input name="symbol" maxlength="3" pattern="[A-Z][a-z]{0,2}" required value="{{ element.get('symbol', '') }}" placeholder="Fe"></label>
+        <label>Name<input name="name" maxlength="50" required value="{{ element.get('name', '') }}"></label>
+        <label>Atomic mass (u)<input name="atomic_mass" type="number" min="0.000001" step="any" required value="{{ element.get('atomic_mass', '') }}"></label>
+        <label>Category<input name="category" maxlength="50" required value="{{ element.get('category', '') }}" placeholder="Transition metal"></label>
+        <label>State<input name="state" maxlength="50" required value="{{ element.get('state', '') }}" placeholder="Solid"></label>
+    </div>
+    <label>Study notes<textarea name="notes" rows="5" maxlength="2000">{{ element.get('notes', '') }}</textarea></label>
+    <div class="actions"><button type="submit">Save element</button><a href="{{ url_for('home') }}">Cancel</a></div>
+</form>
+{% endblock %}

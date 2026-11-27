@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ element.name }} | Element Explorer{% endblock %}
+{% block content %}
+<a href="{{ url_for('home') }}">&larr; All elements</a>
+<div class="detail-header"><div class="tile"><small>{{ element.atomic_number }}</small><strong>{{ element.symbol }}</strong><small>{{ element.atomic_mass }} u</small></div>
+<div><p class="eyebrow">ELEMENT DETAILS</p><h1>{{ element.name }}</h1><p>{{ element.category }}</p></div></div>
+<div class="panel"><h2>Properties</h2><dl><dt>Record ID</dt><dd>{{ element.id }}</dd><dt>Atomic number</dt><dd>{{ element.atomic_number }}</dd><dt>Symbol</dt><dd>{{ element.symbol }}</dd><dt>Atomic mass (u)</dt><dd>{{ element.atomic_mass }}</dd><dt>Category</dt><dd>{{ element.category }}</dd><dt>State</dt><dd>{{ element.state }}</dd></dl></div>
+<div class="panel"><h2>Study notes</h2><p class="notes">{{ element.notes or 'No study notes yet.' }}</p></div>
+<div class="actions"><a class="button" href="{{ url_for('edit', element_id=element.id) }}">Edit element</a>
+<form method="post" action="{{ url_for('delete', element_id=element.id) }}" onsubmit="return confirm('Delete this local element record?')"><button class="danger" type="submit">Delete element</button></form></div>
+{% endblock %}

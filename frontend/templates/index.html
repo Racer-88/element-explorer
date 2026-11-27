@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">CHEMISTRY STUDY COLLECTION</p>
+<h1>Explore the elements</h1>
+<p>Browse chemical properties and keep your own study notes.</p>
+<div class="toolbar">
+    <form class="search" method="get" action="{{ url_for('home') }}">
+        <input aria-label="Search elements" name="search" value="{{ search }}" placeholder="Search name or symbol">
+        <button type="submit">Search</button>
+        {% if search %}<a href="{{ url_for('home') }}">Clear</a>{% endif %}
+    </form>
+    <span class="muted">{{ elements|length }} records</span>
+</div>
+<div class="table-wrap"><table>
+    <thead><tr><th>Atomic no.</th><th>Element</th><th>Atomic mass (u)</th><th>Category</th><th>State</th><th></th></tr></thead>
+    <tbody>{% for element in elements %}
+        <tr><td>{{ element.atomic_number }}</td>
+            <td><a class="element-link" href="{{ url_for('details', element_id=element.id) }}"><span class="symbol">{{ element.symbol }}</span>{{ element.name }}</a></td>
+            <td>{{ element.atomic_mass }}</td><td>{{ element.category }}</td><td>{{ element.state }}</td>
+            <td><a href="{{ url_for('details', element_id=element.id) }}">View</a></td></tr>
+    {% else %}<tr><td colspan="6">No matching elements. Add one or clear the search.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}
